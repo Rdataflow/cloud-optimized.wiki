@@ -1,0 +1,60 @@
+# Best practice on publishing cloud optimized data to BGDI
+
+## Raster
+Apply the optimization steps according to the use case and publish cloud-optimized GeoTIFF [COG](https://cogeo.org) using a recent version of [gdal](https://gdal.org). Windows users may use the OSGeo4WShell provided by [QGIS](https://qgis.org).
+
+### lossless raster
+
+Apply optimization steps for raster data
+1. prepare input data at a reasonable precision (i.e. `cm` instead of `µm` or `nm` i.e. in the data source)
+2. compress your data using
+```
+gdal_translate -of COG -co COMPRESS=ZSTD -co PREDICTOR=YES -co LEVEL=22 -co NUM_TREADS=ALL_CPUS -co BIGTIFF=YES -co STATISTICS=YES ... -ot <datatype> <input.tif> <output.tif>
+```
+while
+- choosing the appropriate scale and offset for the data if feasible (i.e. scale `cm` instead of `m` using [-a_scale](https://gdal.org/en/stable/programs/gdal_translate.html#cmdoption-gdal_translate-a_scale)) and / or offset (using [-a_offset](https://gdal.org/en/stable/programs/gdal_translate.html#cmdoption-gdal_translate-a_offset)) to better fit the numbers
+  - rescaling the data on the fly if not preprocessed already using [-scale](https://gdal.org/en/stable/programs/gdal_translate.html#cmdoption-gdal_translate-scale)
+- choosing to the most appropriate data type ([Byte/Int8/Int16/UInt16/UInt32/Int32/Float32](https://gdal.org/en/stable/programs/gdal_translate.html#cmdoption-gdal_translate-ot)) using the least amount of bits possible.
+
+### lossy visual image
+
+1. compress your data using
+```
+gdal_translate -of COG -co COMPRESS=JPEG -co NUM_TREADS=ALL_CPUS -co BIGTIFF=YES -co STATISTICS=YES -co QUALITY=70 ... <input.tif> <output.tif>
+```
+
+### lossy numerical raster
+
+1. compress your data using
+```
+gdal_translate -of COG -co COMPRESS=LERC_ZSTD -co PREDICTOR=YES -co LEVEL=22 -co NUM_TREADS=ALL_CPUS -co BIGTIFF=YES -co STATISTICS=YES -co MAX_Z_ERROR=<threshold> ... -ot <datatype> <input.tif> <output.tif>
+```
+while
+- choosing a threshold (limited error tolerance i.e. `0.01` for `cm`) for better lossy compression ratio
+
+
+## Vector
+Apply the optimization steps following the use case and publish vector data using a recent version of [ogr](https://gdal.org). Windows users may use the OSGeo4WShell provided by [QGIS](https://qgis.org).
+
+### GeoPackage
+[GeoPackage](https://www.geopackage.org) often provides better compression and can be streamed.
+
+```
+ogr2ogr -f GPKG output.gpkg input.shp
+```
+
+
+### GeoParquet (can be provided additionally)
+[GeoParquet](https://geoparquet.org) often provides better compression and can be streamed.
+
+```
+ogr2ogr -f parquet output.parquet input.shp
+```
+
+
+## Point Cloud
+Apply the optimization steps and publish cloud-optimized PointCloud [COPC](https://copc.io) using a recent version of [pdal](https://pdal.io). Windows users may use the OSGeo4WShell provided by [QGIS](https://qgis.org).
+
+```
+pdal translate --writer writers.copc input.las output.copc.laz
+```
