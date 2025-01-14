@@ -1,5 +1,7 @@
 # Best practice on publishing cloud optimized data to BGDI
 
+## Decision tree (WIP)
+
 ## Raster
 Apply the optimization steps according to the use case and publish cloud-optimized GeoTIFF [COG](https://cogeo.org) using a recent version of [gdal](https://gdal.org). Windows users may use the OSGeo4WShell provided by [QGIS](https://qgis.org).
 
@@ -9,7 +11,7 @@ Apply optimization steps for raster data
 1. prepare input data at a reasonable precision (i.e. `cm` instead of `µm` or `nm` i.e. in the data source)
 2. compress your data using
 ```
-gdal_translate -of COG -co COMPRESS=ZSTD -co PREDICTOR=YES -co LEVEL=22 -co NUM_TREADS=ALL_CPUS -co BIGTIFF=YES -co STATISTICS=YES ... -ot <datatype> <input.tif> <output.tif>
+gdal_translate -a_srs EPSG:2056 -of COG -co COMPRESS=ZSTD -co PREDICTOR=YES -co LEVEL=22 -co NUM_TREADS=ALL_CPUS -co BIGTIFF=YES -co STATISTICS=YES ... -ot <datatype> <input.tif> <output.tif>
 ```
 while
 - choosing the appropriate scale and offset for the data if feasible (i.e. scale `cm` instead of `m` using [-a_scale](https://gdal.org/en/stable/programs/gdal_translate.html#cmdoption-gdal_translate-a_scale)) and / or offset (using [-a_offset](https://gdal.org/en/stable/programs/gdal_translate.html#cmdoption-gdal_translate-a_offset)) to better fit the numbers
@@ -20,14 +22,14 @@ while
 
 1. compress your data using
 ```
-gdal_translate -of COG -co COMPRESS=JPEG -co NUM_TREADS=ALL_CPUS -co BIGTIFF=YES -co STATISTICS=YES -co QUALITY=70 ... <input.tif> <output.tif>
+gdal_translate -a_srs EPSG:2056 -of COG -co COMPRESS=JPEG -co NUM_TREADS=ALL_CPUS -co BIGTIFF=YES -co STATISTICS=YES -co QUALITY=70 ... <input.tif> <output.tif>
 ```
 
 ### lossy numerical raster
 
 1. compress your data using
 ```
-gdal_translate -of COG -co COMPRESS=LERC_ZSTD -co PREDICTOR=YES -co LEVEL=22 -co NUM_TREADS=ALL_CPUS -co BIGTIFF=YES -co STATISTICS=YES -co MAX_Z_ERROR=<threshold> ... -ot <datatype> <input.tif> <output.tif>
+gdal_translate -a_srs EPSG:2056 -of COG -co COMPRESS=LERC_ZSTD -co PREDICTOR=YES -co LEVEL=22 -co NUM_TREADS=ALL_CPUS -co BIGTIFF=YES -co STATISTICS=YES -co MAX_Z_ERROR=<threshold> ... -ot <datatype> <input.tif> <output.tif>
 ```
 while
 - choosing a threshold (limited error tolerance i.e. `0.01` for `cm`) for better lossy compression ratio
