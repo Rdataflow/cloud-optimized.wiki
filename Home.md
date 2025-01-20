@@ -18,8 +18,11 @@ while
   - rescaling the data on the fly if not preprocessed already using [-scale](https://gdal.org/en/stable/programs/gdal_translate.html#cmdoption-gdal_translate-scale)
 - choosing to the most appropriate data type ([Byte/Int8/Int16/UInt16/UInt32/Int32/Float32](https://gdal.org/en/stable/programs/gdal_translate.html#cmdoption-gdal_translate-ot)) using the least amount of bits possible.
 
-_Note on `LERC_ZSTD` (lossy/lossless) compression:_
+_Notes on `LERC_ZSTD` (lossy/lossless) compression:_
 - _`MAX_Z_ERROR` defaults to `0` (lossless)_
+- _is supported since [GDAL](https://gdal.org) v2.4+_ thus also in QGIS, etc.
+- _is supported by [geotiff.js](https://geotiffjs.github.io/) v2.1+_ thus also in openlayers, etc.
+- _has been [developed and published by ESRI](https://github.com/esri/lerc/) and is supported in their products_
 
 ### lossy visual image
 
