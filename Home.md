@@ -20,9 +20,10 @@ while
 
 _Notes on `LERC_ZSTD` (lossy/lossless) compression:_
 - _`MAX_Z_ERROR` defaults to `0` (lossless)_
-- _is supported since [GDAL](https://gdal.org) v2.4+_ thus also in QGIS, etc.
-- _is supported by [geotiff.js](https://geotiffjs.github.io/) v2.1+_ thus also in openlayers, etc.
+- _supported since [GDAL](https://gdal.org) v2.4+_ thus also in QGIS, etc.
+- _supported by [geotiff.js](https://geotiffjs.github.io/) v2.1+_ thus also in openlayers, etc.
 - _has been [developed and published by ESRI](https://github.com/esri/lerc/) and is supported in their products_
+- _supported in STAC-browser v3.4_
 
 ### lossy visual image
 
@@ -66,3 +67,8 @@ Apply the optimization steps and publish cloud-optimized PointCloud [COPC](https
 ```
 pdal translate --writer writers.copc input.las output.copc.laz
 ```
+
+_Notes on COPC.LAZ_
+-_Supported in QGIS through [pdal](https://pdal.io)_
+-_Supported in [Potree](https://potree.org)_
+-_Supported in [STAC-browser](https://radiantearth.github.io/stac-browser/) v3.3_
