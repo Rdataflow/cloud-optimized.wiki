@@ -71,4 +71,4 @@ pdal translate --writer writers.copc input.las output.copc.laz
 _Notes on COPC.LAZ_
 -_Supported in QGIS through [pdal](https://pdal.io)_
 -_Supported in [Potree](https://potree.org)_
--_Supported in [STAC-browser](https://radiantearth.github.io/stac-browser/) v3.3_
+-_Supported in [STAC-browser](https://radiantearth.github.io/stac-browser/) v3.4_
