@@ -1,6 +1,33 @@
 # Best practice on publishing cloud optimized data to BGDI
 
-## Decision tree (WIP)
+## Decision tree
+```mermaid
+graph TD
+  start[*Start*: Generate<br> cloud-optimized GeoTIFF] --> purpose{What's the main purpose?}
+
+  purpose -->|View Data| view{Data Type?}
+  purpose -->|Analyze Data| analyze{limited loss acceptable? e.g. cm instead of µm}
+
+  view -->|8-bit<br>RGB/RGBa/grey| view8{Transparency Required?}
+  view -->|16-bit<br>RGB/RGBa/grey| view16{Transparency Required?}
+  view -->|Multi-Band| analyze
+
+  view8 -->|No| jpeg8[Use JPEG compression<br>-co COMPRESS=JPEG]
+  view8 -->|Yes| jpeg8mask[Use JPEG compression with mask<br>-co COMPRESS=JPEG<br>-mask none]
+
+  view16 -->|No| jpeg16[Use JPEG compression<br>-co COMPRESS=JPEG]
+  view16 -->|Yes| lerc_lossy[Use LERC_ZSTD compression<br>-co COMPRESS=LERC_ZSTD]
+
+  analyze -->|Yes| lerc_lossy[Use LERC_ZSTD compression<br>-co COMPRESS=LERC_ZSTD]
+  analyze -->|No| lerc_lossless[Use LERC_ZSTD compression<br>-co COMPRESS=LERC_ZSTD]
+
+  click jpeg8 "#lossy-visual-image"
+  click jpeg8mask "#lossy-visual-image"
+  click jpeg16 "#lossy-visual-image"
+  click lerc_lossy "#lossy-numerical-raster"
+  click lerc_lossless "#lossless-raster"
+```
+
 
 ## Raster
 Apply the optimization steps according to the use case and publish cloud-optimized GeoTIFF [COG](https://cogeo.org) using a recent version of [gdal](https://gdal.org). Windows users may use the OSGeo4WShell provided by [QGIS](https://qgis.org).
