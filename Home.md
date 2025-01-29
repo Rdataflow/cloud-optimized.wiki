@@ -21,11 +21,11 @@ graph TD
   analyze -->|Yes| lerc_lossy[Use LERC_ZSTD compression<br>-co COMPRESS=LERC_ZSTD]
   analyze -->|No| lerc_lossless[Use LERC_ZSTD compression<br>-co COMPRESS=LERC_ZSTD]
 
-  click jpeg8 "#lossy-visual-image"
-  click jpeg8mask "#lossy-visual-image"
-  click jpeg16 "#lossy-visual-image"
-  click lerc_lossy "#lossy-numerical-raster"
-  click lerc_lossless "#lossless-raster"
+  click jpeg8 "./#lossy-visual-image"
+  click jpeg8mask "./#lossy-visual-image"
+  click jpeg16 "./#lossy-visual-image"
+  click lerc_lossy "./#lossy-numerical-raster"
+  click lerc_lossless "./#lossless-raster"
 ```
 
 
